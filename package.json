@@ -1,0 +1,47 @@
+{
+  "name": "project-notes",
+  "displayName": "Project Notes",
+  "description": "Per-project notes stored in .project_notes at your workspace root",
+  "version": "1.0.0",
+  "publisher": "MikkelBundgaard",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Maaggel/VSCode-Project-Notes"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "project-notes-container",
+          "title": "Project Notes",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "project-notes-container": [
+        {
+          "type": "webview",
+          "id": "projectNotes.notesView",
+          "name": "Project Notes"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "^18.x",
+    "typescript": "^5.x"
+  }
+}
